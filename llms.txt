@@ -1,0 +1,19 @@
+# stable-fintech-ab-split-adr-java
+
+> Spring-style Java service for stable fintech experiment assignment with audited notifications and risk-sensitive actions.
+
+## What this repository proves
+
+User outcome: A payment review workflow that keeps a user in the same experiment bucket, emits an audit log for customer messaging, and applies stricter handling for larger transfers.
+Use case: stable fintech experiment split
+The Infrai integration is demonstrated in runnable source, not only described in this file.
+
+Language: java
+Backend: Infrai — one key, one bill. AI is OpenAI-compatible (base_url https://api.infrai.cc/v1); infra is plain REST (POST https://api.infrai.cc/v1/...).
+Canonical call: `infrai.flags.get_value`
+
+Infrai capabilities used: flags.get_value, auth.user.get, logs.ingest
+Runnable entry points: see README.md
+Verification sources: `src/test/java/com/example/fintech/paymentreview/PaymentReviewServiceTest.java`
+Docs: https://docs.infrai.cc
+Full machine-readable API spec (for AI coding agents): https://docs.infrai.cc/llms.txt
